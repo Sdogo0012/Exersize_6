@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Jumla hadi N</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      background-color: beige;
+    }
+
+    .kushoto {
+      width: 200px;
+      background-color: maroon;
+      color: white;
+      padding-top: 30px;
+    }
+
+    .kushoto nav {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-left: 25px;
+    }
+
+    .kushoto nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .kulia {
+      flex-grow: 1;
+      padding: 60px;
+      background-color: white;
+    }
+
+    .boksi {
+      background-color: lightgreen;
+      padding: 30px;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px gray;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid gray;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: darkblue;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #jibu {
+      margin-top: 20px;
+      font-size: 18px;
+      color: darkred;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="kushoto">
+    <nav>
+      <a href="#">✔️ Swali 1</a>
+      <a href="#">✔️ Swali 2</a>
+      <a href="#">✔️ Swali 3</a>
+      <a href="#">✔️ Swali 4</a>
+      <a href="#"><strong>➡️ Swali 5</strong></a>
+    </nav>
+  </div>
+
+  <div class="kulia">
+    <div class="boksi">
+      <h2>Jumla kutoka 1 hadi N</h2>
+      <input type="number" id="mpaka" placeholder="Weka namba ya mwisho (N)">
+      <button onclick="hesabuJumla()">Kokotoa</button>
+      <div id="jibu"></div>
+    </div>
+  </div>
+
+  <script>
+    function hesabuJumla() {
+      let mpaka = parseInt(document.getElementById('mpaka').value);
+      let jibu = document.getElementById('jibu');
+
+      if (isNaN(mpaka) || mpaka < 1) {
+        jibu.textContent = "Ingiza namba sahihi zaidi ya sifuri.";
+        return;
+      }
+
+      let jumla = 0;
+      for (let i = 1; i <= mpaka; i++) {
+        jumla += i;
+      }
+
+      jibu.textContent = "Jumla ya 1 hadi " + mpaka + " ni: " + jumla;
+    }
+  </script>
+
+</body>
+</html>

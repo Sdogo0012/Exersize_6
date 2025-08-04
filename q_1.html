@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Even or Odd Checker</title>
+  <style>
+ body {
+      background-color: #121212;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: teal;
+      color: white;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+ #result {
+ margin-top: 20px;
+ font-size: 22px;
+ }
+  </style>
+</head>
+<body>
+  <h1>Even or Odd Checker</h1>
+  <input type="number" id="numberInput" placeholder="Ingiza namba">
+  <button onclick="checkEvenOdd()">Angalia</button>
+  <div id="result"></div>
+<script>
+ function checkEvenOdd() {
+ const number = parseInt(document.getElementById("numberInput").value);
+ const result = document.getElementById("result");
+ if (isNaN(number)) {
+ result.textContent = "Tafadhali ingiza namba halali.";
+ } else {
+ result.textContent = number % 2 === 0 ? `${number} ni EVEN` : `${number} ni ODD`;
+ }
+}
+  </script>
+</body>
+</html>

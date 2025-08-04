@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubwa Kati ya Tatu</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      font-family: Verdana, sans-serif;
+      background-color: lightgray;
+    }
+
+    .kando {
+      width: 200px;
+      background-color: black;
+      color: white;
+      padding-top: 30px;
+    }
+
+    .kando nav {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      padding-left: 20px;
+    }
+
+    .kando nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .sehemu-kuu {
+      flex-grow: 1;
+      padding: 60px;
+      background-color: white;
+    }
+
+    .sanduku {
+      background-color: lightgreen;
+      padding: 30px;
+      max-width: 400px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 10px gray;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      border: 1px solid gray;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: blue;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #majibu {
+      margin-top: 20px;
+      font-size: 18px;
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="kando">
+    <nav>
+      <a href="#">✔️ Swali 1</a>
+      <a href="#">✔️ Swali 2</a>
+      <a href="#"><strong>➡️ Swali 3</strong></a>
+      <a href="#">🟡 Yanayokuja</a>
+    </nav>
+  </div>
+
+  <div class="sehemu-kuu">
+    <div class="sanduku">
+      <h2>Tafuta kubwa kati ya tatu</h2>
+      <input type="number" id="moja" placeholder="Namba ya kwanza">
+      <input type="number" id="mbili" placeholder="Namba ya pili">
+      <input type="number" id="tatu" placeholder="Namba ya tatu">
+      <button onclick="linganisha()">Angalia Kubwa</button>
+      <div id="majibu"></div>
+    </div>
+  </div>
+
+  <script>
+    function linganisha() {
+      let moja = parseFloat(document.getElementById('moja').value);
+      let mbili = parseFloat(document.getElementById('mbili').value);
+      let tatu = parseFloat(document.getElementById('tatu').value);
+      let majibu = document.getElementById('majibu');
+
+      if (isNaN(moja) || isNaN(mbili) || isNaN(tatu)) {
+        majibu.textContent = "Jaza namba zote tafadhali.";
+        return;
+      }
+
+      let kubwa = moja;
+      if (mbili > kubwa) kubwa = mbili;
+      if (tatu > kubwa) kubwa = tatu;
+
+      majibu.textContent = "Namba kubwa ni: " + kubwa;
+    }
+  </script>
+
+</body>
+</html>

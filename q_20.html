@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Merge Two Arrays</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: green;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+  }
+  input {
+    padding: 0.5rem;
+    font-size: 1.1rem;
+    border: 2px solid green;
+    border-radius: 5px;
+    margin: 0.5rem 0;
+    width: 300px;
+  }
+  button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 0.5rem;
+  }
+  button:hover {
+    background-color: darkgreen;
+  }
+  #result {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<input type="text" id="array1" placeholder="Enter first array (comma separated)" />
+<input type="text" id="array2" placeholder="Enter second array (comma separated)" />
+<button onclick="mergeArrays()">Merge Arrays</button>
+
+<div id="result"></div>
+
+<script>
+function mergeArrays() {
+  let arr1 = document.getElementById('array1').value.split(',').map(item => item.trim());
+  let arr2 = document.getElementById('array2').value.split(',').map(item => item.trim());
+  let merged = [...new Set([...arr1, ...arr2])];
+  let result = document.getElementById('result');
+  result.textContent = `Merged array without duplicates: [${merged.join(', ')}]`;
+  result.style.color = 'green';
+}
+</script>
+
+</body>
+</html>

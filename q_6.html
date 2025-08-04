@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Reverse Text</title>
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        font-family: Georgia, serif;
+        background-color: lightgray;
+      }
+
+      .sidebar {
+        width: 220px;
+        background-color: navy;
+        color: white;
+        padding-top: 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 25px;
+        gap: 20px;
+      }
+
+      .sidebar h2 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid white;
+        width: 100%;
+      }
+
+      .sidebar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        display: block;
+        width: 100%;
+      }
+
+      .main {
+        flex-grow: 1;
+        padding: 60px;
+        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .container {
+        background-color: lightcoral;
+        padding: 30px;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 10px;
+        box-shadow: 2px 2px 8px gray;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid gray;
+        margin-bottom: 15px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: darkgreen;
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      #result {
+        margin-top: 20px;
+        font-size: 18px;
+        color: darkred;
+        font-weight: bold;
+        word-wrap: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>Menu</h2>
+      <a href="#">✔️ Question 1</a>
+      <a href="#">✔️ Question 2</a>
+      <a href="#">✔️ Question 3</a>
+      <a href="#">✔️ Question 4</a>
+      <a href="#">✔️ Question 5</a>
+      <a href="#"><strong>➡️ Question 6</strong></a>
+    </div>
+    <div class="main">
+      <div class="container">
+        <h2>Reverse Your Text</h2>
+        <input type="text" id="userInput" placeholder="Type any word or sentence">
+        <button onclick="reverseText()">Reverse</button>
+        <div id="result"></div>
+      </div>
+    </div>
+    <script>
+      function reverseText() {
+        let input = document.getElementById('userInput').value;
+        let reversed = input.split('').reverse().join('');
+        document.getElementById('result').textContent = "Reversed: " + reversed;
+      }
+    </script>
+  </body>
+</html>

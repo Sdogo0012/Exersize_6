@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Count Vowels</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: green;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+  }
+  input {
+    padding: 0.5rem;
+    font-size: 1.1rem;
+    border: 2px solid green;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    width: 300px;
+  }
+  button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: darkgreen;
+  }
+  #result {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<input type="text" id="textInput" placeholder="Type a word or phrase" />
+<button onclick="countVowels()">Count Vowels</button>
+
+<div id="result"></div>
+
+<script>
+function countVowels() {
+  let str = document.getElementById('textInput').value.toLowerCase();
+  let vowels = ['a', 'e', 'i', 'o', 'u'];
+  let count = 0;
+  for (let char of str) {
+    if (vowels.includes(char)) {
+      count++;
+    }
+  }
+  let result = document.getElementById('result');
+  result.textContent = `Number of vowels in "${str}" is ${count}`;
+  result.style.color = 'green';
+}
+</script>
+
+</body>
+</html>

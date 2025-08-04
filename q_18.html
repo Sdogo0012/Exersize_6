@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find Duplicates</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: green;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+  }
+  input {
+    padding: 0.5rem;
+    font-size: 1.1rem;
+    border: 2px solid green;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    width: 300px;
+  }
+  button {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: darkgreen;
+  }
+  #result {
+    margin-top: 1rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<input type="text" id="arrayInput" placeholder="Enter values separated by commas" />
+<button onclick="findDuplicates()">Find Duplicates</button>
+
+<div id="result"></div>
+
+<script>
+function findDuplicates() {
+  let input = document.getElementById('arrayInput').value;
+  let arr = input.split(',').map(item => item.trim());
+  let duplicates = arr.filter((item, index) => arr.indexOf(item) !== index);
+  let uniqueDuplicates = [...new Set(duplicates)];
+  let result = document.getElementById('result');
+  if (uniqueDuplicates.length > 0) {
+    result.textContent = `Duplicates found: ${uniqueDuplicates.join(', ')}`;
+    result.style.color = 'green';
+  } else {
+    result.textContent = 'No duplicates found';
+    result.style.color = 'green';
+  }
+}
+</script>
+
+</body>
+</html>

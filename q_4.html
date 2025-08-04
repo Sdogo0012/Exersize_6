@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Jedwali la Kuzidisha</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      font-family: Tahoma, sans-serif;
+      background-color: lightblue;
+    }
+
+    .baki {
+      width: 200px;
+      background-color: darkgreen;
+      color: white;
+      padding-top: 30px;
+    }
+
+    .baki nav {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-left: 20px;
+    }
+
+    .baki nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .eneo {
+      flex-grow: 1;
+      padding: 60px;
+      background-color: white;
+    }
+
+    .sanduku-kuu {
+      background-color: lightyellow;
+      padding: 30px;
+      max-width: 400px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 10px gray;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      border: 1px solid gray;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: brown;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #matokeo {
+      margin-top: 20px;
+      font-size: 18px;
+      color: navy;
+      font-weight: bold;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="baki">
+    <nav>
+      <a href="#">✔️ Swali 1</a>
+      <a href="#">✔️ Swali 2</a>
+      <a href="#">✔️ Swali 3</a>
+      <a href="#"><strong>➡️ Swali 4</strong></a>
+    </nav>
+  </div>
+
+  <div class="eneo">
+    <div class="sanduku-kuu">
+      <h2>Jedwali la Kuzidisha</h2>
+      <input type="number" id="nambari" placeholder="Ingiza namba">
+      <button onclick="onyeshaJedwali()">Onyesha</button>
+      <div id="matokeo"></div>
+    </div>
+  </div>
+
+  <script>
+    function onyeshaJedwali() {
+      let namba = parseInt(document.getElementById('nambari').value);
+      let sehemu = document.getElementById('matokeo');
+
+      if (isNaN(namba)) {
+        sehemu.textContent = "Tafadhali andika namba halali.";
+        return;
+      }
+
+      let maandiko = "";
+      for (let i = 1; i <= 10; i++) {
+        maandiko += `${namba} x ${i} = ${namba * i}\n`;
+      }
+
+      sehemu.textContent = maandiko;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find Maximum</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      background-color: gray;
+      color: black;
+    }
+
+    #result {
+      margin-top: 15px;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h2>Find Maximum Number</h2>
+  <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas">
+  <button onclick="findMax()">Find</button>
+  <div id="result"></div>
+
+  <script>
+    function findMax() {
+      let input = document.getElementById('arrayInput').value;
+      let numbers = input.split(',').map(Number);
+      let max = numbers[0];
+      for (let i = 1; i < numbers.length; i++) {
+        if (numbers[i] > max) {
+          max = numbers[i];
+        }
+      }
+      document.getElementById('result').innerText = 'Maximum number: ' + max;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sum of Elements</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border: none;
+      background-color: gray;
+      color: black;
+    }
+
+    #result {
+      margin-top: 15px;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+  <h2>Sum of Numbers</h2>
+  <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas">
+  <button onclick="calculateSum()">Calculate</button>
+  <div id="result"></div>
+
+  <script>
+    function calculateSum() {
+      let input = document.getElementById('arrayInput').value;
+      let numbers = input.split(',').map(Number);
+      let sum = 0;
+      for (let i = 0; i < numbers.length; i++) {
+        sum += numbers[i];
+      }
+      document.getElementById('result').innerText = 'Total sum: ' + sum;
+    }
+  </script>
+</body>
+</html>
